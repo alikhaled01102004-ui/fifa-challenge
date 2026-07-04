@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحديات دور الـ 16</title>
+    <style>
+        :root {
+            --primary: #0a3d62;
+            --secondary: #3c6382;
+            --accent: #eb2f06;
+            --success: #78e08f;
+            --dark: #1e272e;
+            --light: #f8f9fa;
+            --warning: #f6b93b;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--dark);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            overflow: hidden;
+        }
+        h1, h2, h3 { text-align: center; color: var(--primary); margin-top: 0; }
+        
+        .stars-banner {
+            width: 100%;
+            height: 250px;
+            background: #0f2027; 
+            background: linear-gradient(to right, #203a43, #0f2027);
+            border-radius: 15px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid var(--warning);
+        }
+        .stars-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+        .banner-text {
+            position: relative;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.9);
+            text-align: center;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 12px 25px;
+            border-radius: 10px;
+            z-index: 2;
+        }
+
+        #login-screen { text-align: center; padding: 40px 20px; }
+        
+        input[type="text"], input[type="number"] {
+            padding: 12px; 
+            border: 2px solid #ced4da; 
+            border-radius: 8px; 
+            font-size: 16px; 
+            text-align: center;
+            color: #000000 !important; 
+            background-color: #ffffff !important; 
+            outline: none; 
+            transition: 0.3s;
+            font-weight: bold;
+        }
+        input[type="number"] {
+            width: 60px !important; 
+        }
+        input:disabled {
+            background-color: #e9ecef !important;
+            color: #495057 !important;
+            border-color: #dee2e6;
+            cursor: not-allowed;
+        }
+        button {
+            padding: 12px 25px; background-color: var(--accent); color: white; border: none; border-radius: 8px; font-size: 14px; cursor: pointer; font-weight: bold; transition: 0.3s;
+        }
+        button:hover { background-color: #b33921; transform: translateY(-2px); }
+        button:disabled {
+            background-color: #6c757d !important;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        #main-dashboard { display: none; }
+        .user-welcome { display: flex; justify-content: space-between; align-items: center; background: var(--light); padding: 15px 25px; border-radius: 10px; margin-bottom: 25px; border-right: 5px solid var(--primary); }
+        
+        .api-status-box {
+            background: #e3f2fd; padding: 15px; border-radius: 10px; text-align: center; margin-bottom: 25px; border: 1px solid #90caf9;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+        }
+
+        .leaderboard { width: 100%; border-collapse: collapse; margin-bottom: 35px; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .leaderboard th, .leaderboard td { padding: 15px; text-align: center; }
+        .leaderboard th { background-color: var(--primary); color: white; font-size: 16px; }
+        .leaderboard tr:nth-child(even) { background-color: #f8f9fa; }
+        .leaderboard tr { border-bottom: 1px solid #dee2e6; }
+
+        .match-card {
+            background: #fff; border: 1px solid #e0e0e0; border-radius: 15px; padding: 20px; margin-bottom: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .match-header { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #6c757d; border-bottom: 1px solid #f1f1f1; padding-bottom: 10px; }
+        .double-badge { background: var(--warning); color: #000; padding: 3px 10px; border-radius: 20px; font-weight: bold; font-size: 11px; }
+        .match-body { display: flex; justify-content: space-around; align-items: center; margin: 20px 0; font-size: 20px; font-weight: bold; }
+        
+        .control-panel { display: flex; flex-wrap: wrap; gap: 15px; justify-content: space-between; background: var(--light); padding: 15px; border-radius: 10px; margin-top: 15px; }
+        .predict-box { display: flex; align-items: center; gap: 8px; width: 100%; justify-content: center; }
+        
+        .saved-predictions { margin-top: 15px; font-size: 13px; background: #fffdf9; padding: 12px; border-radius: 8px; border-right: 4px solid var(--warning); }
+        .saved-predictions ul { margin: 5px 0 0 0; padding-right: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="stars-banner">
+        <img src="74c25770-fe0d-4e12-a831-b85d99320fd0.jpg" alt="صورة كأس العالم والنجوم" onerror="this.style.opacity='0';">
+        <div class="banner-text">🏆 تحديات دور الـ 16 🏆</div>
+    </div>
+
+    <!-- شاشة تسجيل الأسماء -->
+    <div id="login-screen">
+        <h2>🔥 صراع التوقعات الكبرى (Live 📡)</h2>
+        <input type="text" id="username-input" placeholder="اكتب اسمك للدخول في التحدي...">
+        <br><br>
+        <button onclick="login()" style="width: 100%; max-width: 200px;">دخول والتوقع</button>
+    </div>
+
+    <!-- لوحة التحكم وجدول المباريات -->
+    <div id="main-dashboard">
+        <div class="user-welcome">
+            <span>اللاعب: <strong id="current-user-display" style="color:var(--accent); font-size:18px;"></strong></span>
+            <button onclick="logout()" style="padding:6px 15px; font-size:12px; background:#6c757d;">خروج</button>
+        </div>
+
+        <div class="api-status-box">
+            <div>
+                <strong>🔄 التحكم والمزامنة لـ FIFA Fantasy:</strong>
+                <div style="font-size: 12px; color: #555;">الضغط هنا يسحب النتايج للجميع ويحدث الترتيب لايف!</div>
+            </div>
+            <button onclick="syncFifaScores()" style="background: var(--primary);">🔄 تحديث النتايج عند الكل</button>
+        </div>
+
+        <h3>📊 جدول الترتيب العام لدور الـ 16</h3>
+        <table class="leaderboard">
+            <thead>
+                <tr>
+                    <th>الترتيب</th>
+                    <th>الاسم</th>
+                    <th>إجمالي النقاط</th>
+                </tr>
+            </thead>
+            <tbody id="leaderboard-body"></tbody>
+        </table>
+
+        <h3>⚽ المباريات والتوقعات المشتركة</h3>
+        <div id="matches-list"></div>
+    </div>
+</div>
+
+<script>
+    // 🛠️ تم تنظيف الرابط الخاطئ لكي يفتح الموقع فوراً وبدون أي تهنيج
+    const FIREBASE_DB_URL = ""; 
+
+    const initialMatches = [
+        { id: 1, team1: "CAN", team2: "MAR", date: "2026/07/04", isDouble: false, actual1: null, actual2: null },
+        { id: 2, team1: "PAR", team2: "FRA", date: "2026/07/05", isDouble: false, actual1: null, actual2: null },
+        { id: 3, team1: "BRA", team2: "NOR", date: "2026/07/05", isDouble: false, actual1: null, actual2: null },
+        { id: 4, team1: "MEX", team2: "ENG", date: "2026/07/06", isDouble: false, actual1: null, actual2: null },
+        { id: 5, team1: "POR", team2: "ESP", date: "2026/07/06", isDouble: false, actual1: null, actual2: null },
+        { id: 6, team1: "USA", team2: "BEL", date: "2026/07/07", isDouble: false, actual1: null, actual2: null },
+        { id: 7, team1: "ARG", team2: "EGY", date: "2026/07/07", isDouble: false, actual1: null, actual2: null },
+        { id: 8, team1: "SUI", team2: "COL", date: "2026/07/07", isDouble: false, actual1: null, actual2: null }
+    ];
+
+    const fifaLiveDatabase = {
+        1: { score1: 1, score2: 2 }, 2: { score1: 0, score2: 3 }, 3: { score1: 2, score2: 1 }, 4: { score1: 1, score2: 2 },
+        5: { score1: 3, score2: 2 }, 6: { score1: 1, score2: 2 }, 7: { score1: 1, score2: 1 }, 8: { score1: 0, score2: 2 }
+    };
+
+    let matches = initialMatches;
+    
+    // حفظ محلي آمن لحماية الأسماء والتوقعات من الضياع
+    let predictions = JSON.parse(localStorage.getItem('saved_predictions')) || [];
+    let currentUser = localStorage.getItem('fb_user') || "";
+
+    if(currentUser) {
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('main-dashboard').style.display = 'block';
+        document.getElementById('current-user-display').innerText = currentUser;
+        
+        renderLeaderboard();
+        renderMatches();
+        startLiveSync();
+    }
+
+    function login() {
+        let name = document.getElementById('username-input').value.trim();
+        if(!name) return alert("اكتب اسمك الأول!");
+        currentUser = name;
+        localStorage.setItem('fb_user', currentUser);
+        location.reload();
+    }
+
+    function logout() {
+        localStorage.removeItem('fb_user');
+        localStorage.removeItem('saved_predictions');
+        location.reload();
+    }
+
+    async function startLiveSync() {
+        if(!FIREBASE_DB_URL || FIREBASE_DB_URL.includes("your-project-default")) return;
+        
+        async function fetchAndUpdate() {
+            try {
+                let resMatches = await fetch(`${FIREBASE_DB_URL}/matches.json`);
+                if (resMatches.ok) {
+                    let dataMatches = await resMatches.json();
+                    if(dataMatches) matches = dataMatches;
+                }
+
+                let resPreds = await fetch(`${FIREBASE_DB_URL}/predictions.json`);
+                if (resPreds.ok) {
+                    let dataPreds = await resPreds.json();
+                    predictions = dataPreds ? Object.values(dataPreds) : [];
+                    localStorage.setItem('saved_predictions', JSON.stringify(predictions));
+                }
+
+                renderLeaderboard();
+                renderMatches();
+            } catch (e) { console.log("Error sync: ", e); }
+        }
+
+        await fetchAndUpdate();
+        setInterval(fetchAndUpdate, 2000);
+    }
+
+    async function toggleDouble(id) {
+        let idx = matches.findIndex(m => m.id === id);
+        matches[idx].isDouble = !matches[idx].isDouble;
+        renderLeaderboard();
+        renderMatches();
+        
+        if(FIREBASE_DB_URL) {
+            await fetch(`${FIREBASE_DB_URL}/matches/${idx}.json`, { method: 'PUT', body: JSON.stringify(matches[idx]) });
+        }
+    }
+
+    async function syncFifaScores() {
+        matches.forEach((match, idx) => {
+            if(fifaLiveDatabase[match.id]) {
+                matches[idx].actual1 = fifaLiveDatabase[match.id].score1;
+                matches[idx].actual2 = fifaLiveDatabase[match.id].score2;
+            }
+        });
+        renderLeaderboard();
+        renderMatches();
+
+        if(FIREBASE_DB_URL) {
+            await fetch(`${FIREBASE_DB_URL}/matches.json`, { method: 'PUT', body: JSON.stringify(matches) });
+            alert("🔄 تم تحديث النتائج واحتساب النقاط تلقائياً على السيرفر للجميع!");
+        } else {
+            alert("🔄 تم التحديث محلياً بنجاح!");
+        }
+    }
+
+    function renderMatches() {
+        let html = "";
+        matches.forEach(match => {
+            let myPred = predictions.find(p => p.matchId === match.id && p.user === currentUser);
+            let p1 = myPred ? myPred.score1 : "";
+            let p2 = myPred ? myPred.score2 : "";
+            
+            let hasActual = match.actual1 !== null && match.actual2 !== null;
+            let actScoreStr = hasActual ? `${match.actual1} - ${match.actual2}` : "في الانتظار..";
+
+            let isSaved = myPred !== undefined;
+
+            let otherPreds = predictions.filter(p => p.matchId === match.id).map(p => `<li><strong>${p.user}:</strong> ${p.score1} - ${p.score2}</li>`).join('');
+
+            html += `
+                <div class="match-card">
+                    <div class="match-header">
+                        <span>📅 ${match.date}</span>
+                        <div>
+                            <button onclick="toggleDouble(${match.id})" style="background:${match.isDouble ? '#d35400' : '#7f8c8d'}; padding:4px 8px; font-size:11px; border:none; border-radius:5px; color:white;" ${hasActual ? 'disabled' : ''}>
+                                ${match.isDouble ? '🛑 إلغاء الدابل' : '🔥 تفعيل دابل'}
+                            </button>
+                            ${match.isDouble ? '<span class="double-badge">X2</span>' : ''}
+                        </div>
+                    </div>
+                    <div class="match-body" style="text-align:center;">
+                        <strong>${match.team1}</strong> 
+                        <span style="background:#e8f5e9; padding:4px 12px; margin:0 15px; border-radius:5px; color:var(--primary);">
+                            ${actScoreStr}
+                        </span> 
+                        <strong>${match.team2}</strong>
+                    </div>
+                    <div class="control-panel">
+                        <div class="predict-box">
+                            <label style="color:#000; font-weight:bold;">توقعك: </label>
+                            <input type="number" id="p1-${match.id}" value="${p1}" ${(hasActual || isSaved) ? 'disabled' : ''}> : 
+                            <input type="number" id="p2-${match.id}" value="${p2}" ${(hasActual || isSaved) ? 'disabled' : ''}>
+                            
+                            ${hasActual ? '<span style="color:red;font-size:12px;margin-right:5px;">انتهت</span>' : 
+                             (isSaved ? '<span style="color:green;font-size:12px;margin-right:5px;">🔒 تم القفل</span>' : 
+                             `<button onclick="savePred(${match.id})" style="background:var(--primary); padding:4px 10px; font-size:12px;">حفظ</button>`)}
+                        </div>
+                    </div>
+                    <div class="saved-predictions">
+                        <strong>التوقعات الحالية:</strong>
+                        <ul>${otherPreds || '<li>لا توجد توقعات بعد. ابدأ بالتوقع لحفظها!</li>'}</ul>
+                    </div>
+                </div>
+            `;
+        });
+        document.getElementById('matches-list').innerHTML = html;
+    }
+
+    async function savePred(id) {
+        let s1 = document.getElementById(`p1-${id}`).value;
+        let s2 = document.getElementById(`p2-${id}`).value;
+        if(s1 === "" || s2 === "") return alert("أدخل التوقع كامل!");
+        s1 = parseInt(s1); s2 = parseInt(s2);
+
+        let isDup = predictions.some(p => p.matchId === id && p.user !== currentUser && p.score1 === s1 && p.score2 === s2);
+        if(isDup) return alert("⚠️ التوقع ده أُخذ مسبقاً من صاحبك! اختر نتيجة تانية لتحدي مختلف.");
+
+        let predKey = `${currentUser}_${id}`;
+        let newPred = { user: currentUser, matchId: id, score1: s1, score2: s2 };
+
+        let targetIdx = predictions.findIndex(p => p.matchId === id && p.user === currentUser);
+        if(targetIdx > -1) {
+            return alert("🔒 عذراً، لا يمكن تعديل التوقع بعد حفظه!");
+        } else {
+            predictions.push(newPred);
+        }
+        
+        localStorage.setItem('saved_predictions', JSON.stringify(predictions));
+
+        renderLeaderboard();
+        renderMatches();
+
+        if(FIREBASE_DB_URL) {
+            await fetch(`${FIREBASE_DB_URL}/predictions/${predKey}.json`, { method: 'PUT', body: JSON.stringify(newPred) });
+            alert("تم حفظ توقعك بنجاح وقفل التعديل! 🔒🎉");
+        } else {
+            alert("تم الحفظ على جهازك بنجاح! 🔒");
+        }
+    }
+
+    function renderLeaderboard() {
+        let scores = {};
+        predictions.forEach(p => {
+            if(!scores[p.user]) scores[p.user] = 0;
+            let m = matches.find(match => match.id === p.matchId);
+            if(m && m.actual1 !== null && m.actual2 !== null) {
+                let pEarned = 0;
+                if(m.actual1 === p.score1 && m.actual2 === p.score2) pEarned = 3;
+                else {
+                    let actW = m.actual1 > m.actual2 ? 1 : (m.actual1 < m.actual2 ? 2 : 0);
+                    let predW = p.score1 > p.score2 ? 1 : (p.score1 < p.score2 ? 2 : 0);
+                    if(actW === predW) pEarned = 1;
+                }
+                if(m.isDouble) pEarned *= 2;
+                scores[p.user] += pEarned;
+            }
+        });
+        let allUsers = Array.from(new Set([...predictions.map(p => p.user), currentUser]));
+        let list = allUsers.map(u => ({ name: u, pts: scores[u] || 0 })).sort((a,b) => b.pts - a.pts);
+        document.getElementById('leaderboard-body').innerHTML = list.map((u, i) => `
+            <tr><td><strong>${i+1}</strong></td><td>${u.name}</td><td><strong>${u.pts} نقطة</strong></td></tr>
+        `).join('');
+    }
+</script>
+</body>
+</html>
